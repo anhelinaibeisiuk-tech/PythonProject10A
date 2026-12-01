@@ -4,30 +4,29 @@ from collections import Counter
 
 
 class HuffmanNode:
-    """Вузол дерева Хаффмана."""
+
     def __init__(self, char, freq, left=None, right=None):
         self.char = char
         self.freq = freq
         self.left = left
         self.right = right
 
-    # Порівняння вузлів за частотою для роботи черги з пріоритетом (heapq)
+
     def __lt__(self, other):
         return self.freq < other.freq
 
 
 def build_huffman_tree(text):
-    """Будує дерево Хаффмана на основі частоти символів у тексті."""
+ 
     frequencies = Counter(text)
     priority_queue = [HuffmanNode(char, freq) for char, freq in frequencies.items()]
     heapq.heapify(priority_queue)
 
-    # Особливий випадок, якщо рядок складається лише з одного унікального символу
     if len(priority_queue) == 1:
         only_node = heapq.heappop(priority_queue)
         return HuffmanNode(None, only_node.freq, left=only_node)
 
-    # Поки в списку більше одного вузла, об'єднуємо два вузли з найменшою вагою
+
     while len(priority_queue) > 1:
         left_child = heapq.heappop(priority_queue)
         right_child = heapq.heappop(priority_queue)
@@ -43,7 +42,7 @@ def build_huffman_tree(text):
 
 
 def generate_codes(node, current_code="", codes=None):
-    """Рекурсивно обходить дерево та формує словник кодів (0 — ліворуч, 1 — праворуч)."""
+ 
     if codes is None:
         codes = {}
     if node is None:
@@ -59,12 +58,10 @@ def generate_codes(node, current_code="", codes=None):
 
 
 def encode_text(text, codes):
-    """Кодує текст за словником Хаффмана."""
     return "".join(codes[char] for char in text)
 
 
 def decode_text(encoded_bits, root):
-    """Декодує бітовий рядок назад у текст за деревом Хаффмана."""
     decoded_chars = []
     current_node = root
     for bit in encoded_bits:
@@ -85,10 +82,11 @@ def analyze_phrase(phrase):
     encoded = encode_text(phrase, codes)
     decoded = decode_text(encoded, root)
 
-    # Розрахунок довжин
+  
     huffman_bits = len(encoded)
     unique_chars = len(codes)
-    # Кількість бітів на 1 символ при рівномірному кодуванні: ceil(log2(N))
+
+    
     bits_per_char_uniform = max(1, math.ceil(math.log2(unique_chars)))
     uniform_bits = len(phrase) * bits_per_char_uniform
 
